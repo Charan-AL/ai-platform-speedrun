@@ -91,7 +91,6 @@
   align-items: center;
 }
 
-.btn-login,
 .btn-start {
   padding: 8px 16px;
   border: none;
@@ -100,19 +99,6 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.18s ease-out;
-}
-
-.btn-login {
-  background: transparent;
-  color: inherit;
-}
-
-.btn-login:hover {
-  background: rgba(0, 0, 0, 0.05);
-  transform: translateY(-1px);
-}
-
-.btn-start {
   background: linear-gradient(135deg, #aa3bff, #c084fc);
   color: white;
 }
@@ -180,10 +166,6 @@
   .mobile-actions {
     border-top-color: rgba(255, 255, 255, 0.1);
   }
-}
-
-.mobile-actions .btn-login {
-  background: rgba(0, 0, 0, 0.05);
 }
 
 @media (max-width: 768px) {

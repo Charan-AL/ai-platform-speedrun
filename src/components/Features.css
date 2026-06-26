@@ -25,8 +25,9 @@
 
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  auto-rows: minmax(280px, auto);
 }
 
 .bento-card {
@@ -41,6 +42,30 @@
   transition: all 0.2s ease-out;
   cursor: pointer;
   will-change: transform, border-color, box-shadow;
+}
+
+.bento-card:nth-child(1) {
+  grid-column: span 4;
+}
+
+.bento-card:nth-child(2) {
+  grid-column: span 4;
+}
+
+.bento-card:nth-child(3) {
+  grid-column: span 4;
+}
+
+.bento-card:nth-child(4) {
+  grid-column: span 4;
+}
+
+.bento-card:nth-child(5) {
+  grid-column: span 4;
+}
+
+.bento-card:nth-child(6) {
+  grid-column: span 4;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,11 +88,12 @@
 }
 
 .card-icon {
-  font-size: 36px;
-  line-height: 1;
+  width: 48px;
+  height: 48px;
   transition: transform 0.2s ease-out;
   display: inline-block;
   will-change: transform;
+  filter: brightness(0) saturate(100%) invert(72%) sepia(34%) saturate(1342%) hue-rotate(244deg) brightness(97%) contrast(97%);
 }
 
 .bento-card:hover .card-icon {
@@ -131,9 +157,11 @@
 }
 
 .accordion-icon {
-  font-size: 24px;
+  width: 32px;
+  height: 32px;
   line-height: 1;
   flex-shrink: 0;
+  filter: brightness(0) saturate(100%) invert(72%) sepia(34%) saturate(1342%) hue-rotate(244deg) brightness(97%) contrast(97%);
 }
 
 .accordion-title {
@@ -208,6 +236,17 @@
 
   .bento-grid {
     grid-template-columns: repeat(2, 1fr);
+    auto-rows: auto;
+  }
+
+  .bento-card:nth-child(1),
+  .bento-card:nth-child(2),
+  .bento-card:nth-child(3),
+  .bento-card:nth-child(4),
+  .bento-card:nth-child(5),
+  .bento-card:nth-child(6) {
+    grid-column: span 1;
+    grid-row: span 1;
   }
 
   .section-header h2 {

@@ -155,6 +155,12 @@ textarea {
   [style*='transform'] {
     transform: none !important;
   }
+
+  /* Keep marquee animation running */
+  .marquee-track {
+    animation-duration: auto !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 /* GPU acceleration for animations */

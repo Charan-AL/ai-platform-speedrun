@@ -5,29 +5,26 @@ export function useCountUp(target, duration = 2000) {
   const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !hasAnimatedRef.current) {
-        hasAnimatedRef.current = true;
+    if (target === 0 || hasAnimatedRef.current) {
+      return;
+    }
 
-        const startTime = Date.now();
-        const animate = () => {
-          const elapsed = Date.now() - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          setCount(Math.floor(target * progress));
+    hasAnimatedRef.current = true;
+    const startTime = Date.now();
 
-          if (progress < 1) {
-            requestAnimationFrame(animate);
-          }
-        };
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      setCount(Math.floor(target * progress));
 
-        animate();
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
       }
-    });
+    };
 
-    const element = document.currentScript?.previousElementSibling;
-    if (element) observer.observe(element);
-
-    return () => observer.disconnect();
+    animate();
   }, [target, duration]);
 
   return count;

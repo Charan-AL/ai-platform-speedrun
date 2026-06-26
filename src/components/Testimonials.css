@@ -92,12 +92,17 @@
 }
 
 .avatar {
-  font-size: 40px;
+  width: 48px;
+  height: 48px;
   line-height: 1;
   transition: transform 0.25s ease-out;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: rgba(170, 59, 255, 0.1);
+  padding: 8px;
+  filter: brightness(0) saturate(100%) invert(72%) sepia(34%) saturate(1342%) hue-rotate(244deg) brightness(97%) contrast(97%);
 }
 
 .testimonial-card:hover .avatar {

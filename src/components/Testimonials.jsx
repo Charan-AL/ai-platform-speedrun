@@ -1,5 +1,14 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import cogIcon from '../assets/cog-8-tooth.svg';
+import linkIcon from '../assets/link.svg';
+import chartIcon from '../assets/chart-pie.svg';
 import './Testimonials.css';
+
+const avatarMap = {
+  icon1: cogIcon,
+  icon2: linkIcon,
+  icon3: chartIcon
+};
 
 export default function Testimonials() {
   const ref = useScrollReveal();
@@ -12,7 +21,7 @@ export default function Testimonials() {
       review:
         'NeuraFlow transformed how we automate. Reduced manual processes by 80% in just 3 weeks.',
       rating: 5,
-      avatar: '👩‍💼'
+      avatar: 'icon1'
     },
     {
       id: 2,
@@ -22,7 +31,7 @@ export default function Testimonials() {
       review:
         'The AI agents handle our complex workflows better than any tool we tried before. Game-changer.',
       rating: 5,
-      avatar: '👨‍💼'
+      avatar: 'icon2'
     },
     {
       id: 3,
@@ -32,7 +41,7 @@ export default function Testimonials() {
       review:
         'From setup to production in days. The support team is incredibly responsive and knowledgeable.',
       rating: 5,
-      avatar: '👩‍🔬'
+      avatar: 'icon3'
     }
   ];
 
@@ -54,7 +63,7 @@ export default function Testimonials() {
             <p className="review-text">{testimonial.review}</p>
 
             <div className="reviewer-info">
-              <div className="avatar">{testimonial.avatar}</div>
+              <img src={avatarMap[testimonial.avatar]} alt={testimonial.name} className="avatar" />
               <div className="reviewer-details">
                 <div className="reviewer-name">{testimonial.name}</div>
                 <div className="reviewer-meta">

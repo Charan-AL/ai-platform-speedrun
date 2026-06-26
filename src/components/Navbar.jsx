@@ -42,10 +42,6 @@ export default function Navbar() {
                     {link.label}
                   </a>
                 ))}
-                <div className="mobile-actions">
-                  <button className="btn-login">Login</button>
-                  <button className="btn-start">Get Started</button>
-                </div>
               </div>
             )}
           </>
@@ -58,10 +54,7 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
-            <div className="nav-actions">
-              <button className="btn-login">Login</button>
-              <button className="btn-start">Get Started</button>
-            </div>
+
           </>
         )}
       </nav>

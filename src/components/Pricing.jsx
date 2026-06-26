@@ -72,7 +72,7 @@ export default function Pricing() {
             <p className="plan-description">{planData.description}</p>
 
             <div className="price-container">
-              <div className="price">
+              <div className="price" key={`${currency}-${isAnnual}`}>
                 {formatPrice(calculatePrice(planData.base, currency, isAnnual), currency)}
               </div>
               <div className="price-period">
